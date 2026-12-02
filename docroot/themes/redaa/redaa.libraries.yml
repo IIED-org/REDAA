@@ -286,3 +286,14 @@ tags:
   css:
     theme:
       css/components/tags.css: {}
+
+impact-figures:
+  version: VERSION
+  css:
+    component:
+      css/components/impact-figures.css: {}
+  js:
+    js/impact-figures.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

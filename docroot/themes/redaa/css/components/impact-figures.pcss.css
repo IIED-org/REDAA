@@ -1,0 +1,614 @@
+/**
+ * @file
+ * Impact figures: the homepage box and the growing stem on the impact page.
+ *
+ * The markup is hand-coded (a Raw HTML block on the homepage, the Body field
+ * on the impact page), inside a .text-content wrapper, so a few rules here
+ * undo text-content, base and region styles (margins, centred images).
+ */
+
+@import "../base/variables.pcss.css";
+
+/* Space above and below the box, in step with the other homepage sections:
+   about 6rem from the content above to the next heading on wide screens. The
+   top margin collapses with the block above, so the gap is this margin rather
+   than the sum of the two. */
+.block:has(> .block__content .impact-figures) {
+  margin-block-end: var(--sp3);
+
+  @media (--md) {
+    margin-block-end: var(--sp4);
+  }
+
+  @media (--lg) {
+    margin-block-end: var(--sp6);
+  }
+}
+
+/* Heading and intro on the left, button on the right when there's room. The
+   button's wrapper is flex, which drops the line box under the button, and the
+   button has no margins, so it lines up with the bottom of the intro line and
+   the panel's right edge. */
+.impact-figures-head {
+  margin-top: var(--sp3);
+
+  @media (--md) {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp2);
+    margin-top: var(--sp4);
+  }
+
+  @media (--lg) {
+    margin-top: var(--sp6);
+  }
+
+  & h2 {
+    margin-top: 0;
+  }
+
+  & > div:last-child {
+    display: flex;
+    flex: none;
+    margin-top: var(--sp1);
+
+    @media (--md) {
+      margin-top: 0;
+    }
+  }
+
+  & .button {
+    margin-block: 0;
+    margin-inline-end: 0;
+  }
+}
+
+/* The page wrapper is white, so the panel takes the pale page grey instead of
+   a border. A gold border would make it look like a clickable card.
+   'ul.' matches the specificity of base.css's '[dir="ltr"] ul' left margin,
+   and this file loads later, so the panel lines up with the heading. */
+ul.impact-figures {
+  display: grid;
+  margin: var(--sp1-5) 0 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--border-radius);
+  background-color: var(--color--gray-95);
+
+  @media (--md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Phone: icon beside the figure. Wider: icon above. */
+.impact-figure {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp1);
+  margin: 0;
+  padding: var(--sp1-5);
+
+  @media (--md) {
+    flex-direction: column;
+    gap: var(--sp0-75);
+    padding: var(--sp2);
+  }
+}
+
+/* Dividers: between rows on phones, between columns when wider. */
+.impact-figure + .impact-figure {
+  border-top: 1px solid var(--color--gray-70);
+
+  @media (--md) {
+    border-top: 0;
+    border-left: 1px solid var(--color--gray-70);
+  }
+}
+
+.impact-figures .impact-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+
+  @media (--md) {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.impact-figures .impact-figure__body {
+  display: grid;
+  gap: var(--sp0-25);
+  margin: 0;
+}
+
+.impact-figure__number {
+  color: var(--color--red);
+  font-size: 40px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  @media (--lg) {
+    font-size: 52px;
+  }
+}
+
+.impact-figure__unit {
+  color: var(--color--red);
+  font-size: var(--font-size-l);
+  font-weight: 700;
+  line-height: 1.2;
+
+  @media (--md) {
+    font-size: 22px;
+  }
+}
+
+.impact-figure__text {
+  margin-top: var(--sp0-25);
+  color: var(--color--gray-10);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+
+/* ---------- Growing stem (impact page) ---------- */
+
+/* The tree is Nick's drawing, cut into pieces in images/impact-tree/ and
+   drawn in with CSS, so the Body field holds only the words. Each trunk is in
+   three slices – crown, a middle that stretches to the height of the content,
+   and roots. The branches and small leaves hang off the leaf or figure they
+   belong to, so they stay in place however much text there is. Every wooden
+   piece is the same colour, so where pieces overlap the joins don't show.
+
+   Colours, checked for contrast:
+   trunk and branches – #f0e1db, the brand brown #b3694a at 20%
+   leaves – dark green #446629 with white text (6.6:1),
+            lime #a0c03b with near-black #231f20 text (7.8:1)
+   small leaves – lime #a0c03b (decorative)
+   figures – rust #ab351c on the trunk (5.3:1), text #313637 on the trunk.
+
+   Leaf corners: phone and desktop right 75px, 12px, 100px, 12px; desktop
+   left 12px, 100px, 12px, 75px. The 12px corner is where the branch joins.
+
+   Phone and tablet: the trunk runs down the left edge of the screen and
+   everything stacks in reading order – each figure, then its two leaves.
+   From 1000px: the trunk runs down the middle with the figures on it, and the
+   leaves branch off either side, each pair a step higher than its figure.
+   The tree breaks out wider than the text. Measurements come from Nick's
+   comps (mockups/exports/desktop.svg and nt-mobile.svg). */
+
+.impact-stem {
+  margin: var(--sp3) 0;
+
+  @media (--md) {
+    margin: var(--sp4) 0;
+  }
+}
+
+.impact-stem p,
+.impact-stem h3 {
+  margin: 0;
+}
+
+/* The bottom padding leaves room under the last leaf's branch, which hangs
+   about 80px below the leaf, so the branch meets straight trunk rather than
+   the roots. */
+.impact-tree {
+  position: relative;
+  margin: var(--sp2) 0 var(--sp1);
+  padding: 0 0 160px;
+}
+
+/* Phone trunk: crown, then the middle and roots. The trunk sits 58px left of
+   the content, so on a phone it runs off the edge of the screen. */
+.impact-tree::before,
+.impact-tree::after {
+  position: absolute;
+  left: -58px;
+  width: 138px;
+  content: "";
+}
+
+.impact-tree::before {
+  top: 47px;
+  height: 130px;
+  background: url(../../images/impact-tree/phone-crown.svg) 0 0 / 100% 100% no-repeat;
+}
+
+.impact-tree::after {
+  top: 173px;
+  bottom: 0;
+  background:
+    url(../../images/impact-tree/phone-roots.svg) 0 100% / 138px 153px no-repeat,
+    url(../../images/impact-tree/phone-trunk.svg) 0 0 / 138px calc(100% - 149px) no-repeat;
+}
+
+ul.impact-tree__tiers {
+  position: relative;
+  display: grid;
+  gap: 64px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.impact-tree__tier {
+  display: grid;
+  gap: var(--sp1);
+  margin: 0;
+}
+
+/* Figures sit beside the trunk on phones, on it on desktop. */
+.impact-stem .impact-tree__figure {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  max-width: 30rem;
+  margin-left: 56px;
+  padding: 0 0 var(--sp0-5);
+  text-align: center;
+}
+
+.impact-stem .impact-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0;
+}
+
+.impact-stem .impact-figure__number {
+  font-size: 40px;
+}
+
+.impact-stem .impact-figure__unit {
+  font-size: 20px;
+}
+
+.impact-stem .impact-figure__text {
+  max-width: 14.5rem;
+  margin-top: var(--sp0-5);
+  color: #313637;
+}
+
+/* Small leaves on the trunk beside the second and third figures. */
+.impact-tree__tier:nth-child(n + 2) .impact-tree__figure::before,
+.impact-tree__tier:nth-child(2) .impact-tree__figure::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  background: 0 0 / 100% 100% no-repeat;
+}
+
+.impact-tree__tier:nth-child(n + 2) .impact-tree__figure::before {
+  top: 0;
+  left: -38px;
+  width: 72px;
+  height: 52px;
+  background-image: url(../../images/impact-tree/phone-leaf-a.svg);
+}
+
+.impact-tree__tier:nth-child(3) .impact-tree__figure::before {
+  top: 25px;
+}
+
+.impact-tree__tier:nth-child(2) .impact-tree__figure::after {
+  top: 64px;
+  left: -34px;
+  width: 46px;
+  height: 42px;
+  background-image: url(../../images/impact-tree/phone-leaf-b.svg);
+}
+
+/* Leaves: the colour is drawn by ::before and the branch by ::after, behind
+   it, so the branch tucks under the leaf's corner. */
+.impact-leaf {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: start;
+  gap: var(--sp0-5);
+  max-width: 30rem;
+  margin-left: 56px;
+  padding: 28px 32px 32px 30px;
+  line-height: 1.5;
+  border-radius: 75px 12px 100px 12px;
+  transform-origin: left bottom;
+}
+
+.impact-leaf::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+}
+
+.impact-leaf--dark {
+  color: var(--color--white);
+}
+
+.impact-leaf--dark::before {
+  background-color: #446629;
+}
+
+.impact-leaf--lime {
+  color: #231f20;
+}
+
+.impact-leaf--lime::before {
+  background-color: #a0c03b;
+}
+
+.impact-stem .impact-leaf h3 {
+  margin: 0;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.impact-stem .impact-leaf p {
+  color: inherit;
+  font-size: var(--font-size-base);
+}
+
+.impact-stem .impact-leaf .impact-leaf__partners {
+  font-size: var(--font-size-s);
+  font-weight: 600;
+}
+
+/* Branch from the trunk to the leaf's bottom-left corner. */
+.impact-leaf::after {
+  position: absolute;
+  z-index: -2;
+  top: calc(100% - 24.5px);
+  left: -56px;
+  width: 80px;
+  height: 104px;
+  content: "";
+  background: url(../../images/impact-tree/phone-branch.svg) 0 0 / 100% 100% no-repeat;
+}
+
+.impact-stem .impact-stem__source {
+  color: var(--color--gray-10);
+  font-size: var(--font-size-s);
+}
+
+/* Wide: one grid for the whole tree. Each tier spans two rows – its leaves
+   in the first, its figure in the second – and the tiers overlap by a row,
+   so each figure sits level with the next pair of leaves:
+     row 1  leaf  crown     leaf
+     row 2  leaf  figure 1  leaf
+     row 3  leaf  figure 2  leaf
+     row 4        figure 3
+   The trunk column is 264px wide. The crown and the rest of the trunk are the
+   grid's own ::before and ::after, so they line up with the rows: the first
+   pair of leaves sits on the bottom of row 1, where the crown's two limbs
+   reach them, and the trunk carries on from the crown's base. The other
+   leaves have their own branches. Leaves are set in from the trunk by
+   different amounts, as in Nick's comp, closest at the top. */
+@media (--lg) {
+  .impact-tree {
+    width: min(1120px, calc(100vw - 6rem));
+    margin-left: calc(50% - min(560px, 50vw - 3rem));
+    padding: 0 0 48px;
+  }
+
+  .impact-tree::before,
+  .impact-tree::after {
+    display: none;
+  }
+
+  ul.impact-tree__tiers {
+    grid-template-rows: repeat(4, auto);
+    grid-template-columns: minmax(0, 1fr) 264px minmax(0, 1fr);
+    gap: 76px 0;
+  }
+
+  /* Crown: 330px tall, its base 127px below row 1. The slices overlap by
+     4px so no hairline shows between them. */
+  ul.impact-tree__tiers::before,
+  ul.impact-tree__tiers::after {
+    grid-column: 2;
+    justify-self: start;
+    width: 500px;
+    content: "";
+  }
+
+  ul.impact-tree__tiers::before {
+    grid-row: 1;
+    align-self: end;
+    height: 330px;
+    margin: 0 0 -127px -118px;
+    background: url(../../images/impact-tree/crown.svg) 0 0 / 100% 100% no-repeat;
+  }
+
+  /* Trunk and roots, from the crown's base to the foot of the tree. */
+  ul.impact-tree__tiers::after {
+    grid-row: 2 / -1;
+    margin: 47px 0 -48px -118px;
+    background:
+      url(../../images/impact-tree/roots.svg) 0 100% / 500px 189.2px no-repeat,
+      url(../../images/impact-tree/trunk.svg) 0 0 / 500px calc(100% - 185.2px) no-repeat;
+  }
+
+  .impact-tree__tier {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-rows: subgrid;
+    grid-template-columns: subgrid;
+    gap: normal;
+  }
+
+  .impact-tree__tier:nth-child(1) {
+    grid-row: 1 / span 2;
+  }
+
+  .impact-tree__tier:nth-child(2) {
+    grid-row: 2 / span 2;
+  }
+
+  .impact-tree__tier:nth-child(3) {
+    grid-row: 3 / span 2;
+  }
+
+  .impact-stem .impact-tree__figure {
+    grid-row: 2;
+    grid-column: 2;
+    align-self: start;
+    max-width: none;
+    margin: -56px 0 0;
+    padding: 0 28px;
+  }
+
+  .impact-stem .impact-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .impact-stem .impact-figure__number {
+    font-size: 52px;
+  }
+
+  .impact-stem .impact-figure__unit {
+    font-size: 22px;
+  }
+
+  .impact-stem .impact-figure__text {
+    max-width: none;
+  }
+
+  .impact-tree__tier .impact-tree__figure::before,
+  .impact-tree__tier .impact-tree__figure::after {
+    display: none;
+  }
+
+  .impact-leaf {
+    grid-row: 1;
+    align-self: start;
+    width: min(366px, 100% - 62px);
+    max-width: none;
+    margin: 0;
+    padding: 36px 40px 40px;
+  }
+
+  .impact-leaf--left {
+    grid-column: 1;
+    justify-self: end;
+    border-radius: 12px 100px 12px 75px;
+    transform-origin: right bottom;
+  }
+
+  .impact-leaf--right {
+    grid-column: 3;
+    justify-self: start;
+    border-radius: 75px 12px 100px 12px;
+  }
+
+  /* Distances from the trunk column, and the step between each pair. */
+  .impact-tree__tier:nth-child(1) .impact-leaf {
+    align-self: end;
+  }
+
+  .impact-tree__tier:nth-child(1) .impact-leaf--left {
+    margin-right: 24px;
+  }
+
+  .impact-tree__tier:nth-child(1) .impact-leaf--right {
+    margin: 0 0 48px 14px;
+  }
+
+  .impact-tree__tier:nth-child(2) .impact-leaf--left {
+    margin-right: 48px;
+  }
+
+  .impact-tree__tier:nth-child(2) .impact-leaf--right {
+    margin: 22px 0 0 44px;
+  }
+
+  .impact-tree__tier:nth-child(3) .impact-leaf--left {
+    margin-right: 62px;
+  }
+
+  .impact-tree__tier:nth-child(3) .impact-leaf--right {
+    margin: 35px 0 0 62px;
+  }
+
+  /* Branches: the crown reaches the first pair, so they have none. The rest
+     tuck their tip under the leaf's inner corner and their base into the
+     trunk. */
+  .impact-tree__tier:nth-child(1) .impact-leaf::after {
+    display: none;
+  }
+
+  .impact-leaf::after {
+    top: calc(100% - 38px);
+    width: 152px;
+    height: 190px;
+  }
+
+  .impact-leaf--right::after {
+    left: -106px;
+    background-image: url(../../images/impact-tree/branch-right.svg);
+  }
+
+  .impact-leaf--left::after {
+    left: calc(100% - 46px);
+    background-image: url(../../images/impact-tree/branch-left.svg);
+  }
+
+  /* Small leaves: one above the last right-hand leaf, one below the last
+     left-hand leaf. */
+  .impact-tree__tier:nth-child(3) .impact-leaf--right::after {
+    top: -60px;
+    height: calc(100% + 212px);
+    background:
+      url(../../images/impact-tree/leaf-r3.svg) 44px 3px / 100px 70px no-repeat,
+      url(../../images/impact-tree/branch-right.svg) 0 100% / 152px 190px no-repeat;
+  }
+
+  .impact-tree__tier:nth-child(3) .impact-leaf--left::after {
+    left: calc(100% - 56px);
+    width: 162px;
+    background:
+      url(../../images/impact-tree/leaf-l3.svg) 2px 97px / 104px 80px no-repeat,
+      url(../../images/impact-tree/branch-left.svg) 10px 0 / 152px 190px no-repeat;
+  }
+}
+
+/* Leaves unfurl as they scroll into view, in browsers that support
+   scroll-driven animation. The resting state is fully open, and there's no
+   motion for people who prefer less. On phones each leaf opens as it comes
+   on screen. On desktop most of the tree fits on screen at once, so the
+   leaves open later – across the lower half of the screen – and the lower
+   ones are still opening as the tree scrolls up. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .impact-leaf {
+      animation: impact-leaf-unfurl linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    @media (--lg) {
+      .impact-leaf {
+        animation-range: entry 25% cover 45%;
+      }
+    }
+  }
+}
+
+@keyframes impact-leaf-unfurl {
+  from {
+    transform: scale(0.85);
+  }
+
+  to {
+    transform: none;
+  }
+}

@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * Body field on impact pages.
+ *
+ * Same as field--text-with-summary.html.twig, plus the styles and count-up
+ * script for the growing stem, which is hand-coded in the impact page's Body
+ * in the Raw HTML format.
+ */
+#}
+{% extends "field--text-with-summary.html.twig" %}
+{% do attach_library('redaa/impact-figures') %}
