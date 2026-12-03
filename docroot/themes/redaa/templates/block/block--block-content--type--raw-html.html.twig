@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Raw HTML blocks: hand-coded sections, such as the impact figures box on the
+ * homepage and the growing stem on the impact page.
+ *
+ * Same as block.html.twig, plus the styles and count-up script those sections
+ * use.
+ */
+#}
+{% extends '@redaa/block/block.html.twig' %}
+{% block content %}
+  {{ attach_library('redaa/impact-figures') }}
+  {{ parent() }}
+{% endblock %}

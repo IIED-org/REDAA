@@ -1,0 +1,23 @@
+uuid: 5ce0ee1c-82a5-48cf-9414-75243d7406db
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.raw_html
+    - field.field.block_content.raw_html.body
+  module:
+    - text
+id: block_content.raw_html.default
+targetEntityType: block_content
+bundle: raw_html
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

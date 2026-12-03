@@ -1,0 +1,26 @@
+uuid: 53438589-8da3-43ef-877d-3a370bd3b972
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.raw_html
+    - field.storage.block_content.body
+    - filter.format.raw_html
+  module:
+    - text
+id: block_content.raw_html.body
+field_name: body
+entity_type: block_content
+bundle: raw_html
+label: Body
+description: 'Hand-coded HTML. Paste the whole block back in.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats:
+    - raw_html
+field_type: text_with_summary
