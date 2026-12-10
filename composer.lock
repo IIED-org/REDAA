@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a3faef99b592bfab3bc813e1bd17bff9",
+    "content-hash": "1053f9cdca7dd87dd4e09c38ccb49861",
     "packages": [
         {
             "name": "acquia/acquia-cms-starterkit",
