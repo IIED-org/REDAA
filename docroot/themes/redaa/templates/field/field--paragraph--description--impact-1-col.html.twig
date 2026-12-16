@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * Description field on 'Impact (1 col)' paragraphs.
+ *
+ * Same as field--text-long.html.twig, plus the styles and count-up script for
+ * the growing stem, which is hand-coded in the Raw HTML format in the
+ * Description of the impact page's second paragraph, after the 'REDAA impact
+ * strategy' card.
+ */
+#}
+{% extends "field--text-long.html.twig" %}
+{% do attach_library('redaa/impact-figures') %}
