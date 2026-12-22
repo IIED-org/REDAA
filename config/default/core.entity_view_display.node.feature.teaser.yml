@@ -10,7 +10,7 @@ dependencies:
     - field.field.node.feature.layout_builder__layout
     - node.type.feature
   module:
-    - text
+    - text_with_summary
     - user
 id: node.feature.teaser
 targetEntityType: node
@@ -42,3 +42,4 @@ content:
 hidden:
   field_link: true
   layout_builder__layout: true
+  search_api_excerpt: true

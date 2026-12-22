@@ -34,6 +34,7 @@ dependencies:
     - datetime_range
     - layout_builder
     - text
+    - text_with_summary
     - user
 third_party_settings:
   layout_builder:

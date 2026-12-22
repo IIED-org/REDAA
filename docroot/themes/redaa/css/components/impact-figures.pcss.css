@@ -556,7 +556,7 @@ ul.impact-tree__tiers {
     left: -106px;
     background-image: url(../../images/impact-tree/branch-right.svg);
   }
-
+  
   .impact-leaf--left::after {
     left: calc(100% - 46px);
     background-image: url(../../images/impact-tree/branch-left.svg);

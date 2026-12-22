@@ -17,6 +17,7 @@ dependencies:
     - path
     - svg_image
     - text
+    - text_with_summary
 third_party_settings:
   field_layout:
     id: layout_onecol
@@ -127,5 +128,10 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  url_redirects:
+    weight: 50
+    region: content
+    settings: {  }
     third_party_settings: {  }
 hidden: {  }

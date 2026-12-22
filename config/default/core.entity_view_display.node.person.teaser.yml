@@ -14,7 +14,7 @@ dependencies:
   module:
     - layout_builder
     - layout_discovery
-    - text
+    - text_with_summary
     - user
 third_party_settings:
   layout_builder:
@@ -107,3 +107,4 @@ hidden:
   field_org: true
   field_roles: true
   field_sort_order: true
+  search_api_excerpt: true

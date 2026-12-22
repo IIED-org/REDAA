@@ -35,6 +35,7 @@ dependencies:
     - options
     - taxonomy
     - text
+    - text_with_summary
     - user
     - views_bulk_operations
 id: demo_projects
