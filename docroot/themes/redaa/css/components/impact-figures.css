@@ -9,9 +9,10 @@
  * @file
  * Impact figures: the homepage box and the growing stem on the impact page.
  *
- * The markup is hand-coded (a Raw HTML block on the homepage, the Body field
- * on the impact page), inside a .text-content wrapper, so a few rules here
- * undo text-content, base and region styles (margins, centred images).
+ * The markup is hand-coded (a Raw HTML block on the homepage, a paragraph's
+ * Description on the impact page), inside a .text-content wrapper, so a few
+ * rules here undo text-content, base and region styles (margins, centred
+ * images).
  */
 
 .pb1 {
@@ -217,7 +218,7 @@ ul.impact-figures {
 /* ---------- Growing stem (impact page) ---------- */
 
 /* The tree is Nick's drawing, cut into pieces in images/impact-tree/ and
-   drawn in with CSS, so the Body field holds only the words. Each trunk is in
+   drawn in with CSS, so the HTML holds only the words. Each trunk is in
    three slices – crown, a middle that stretches to the height of the content,
    and roots. The branches and small leaves hang off the leaf or figure they
    belong to, so they stay in place however much text there is. Every wooden
@@ -428,7 +429,9 @@ ul.impact-tree__tiers {
   font-size: 1rem;
 }
 
-.impact-stem .impact-leaf .impact-leaf__partners {
+/* Where the work is, such as 'in Tanzania, Vietnam and beyond'. */
+
+.impact-stem .impact-leaf .impact-leaf__where {
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -458,18 +461,31 @@ ul.impact-tree__tiers {
      row 2  leaf  figure 1  leaf
      row 3  leaf  figure 2  leaf
      row 4        figure 3
-   The trunk column is 264px wide. The crown and the rest of the trunk are the
-   grid's own ::before and ::after, so they line up with the rows: the first
-   pair of leaves sits on the bottom of row 1, where the crown's two limbs
-   reach them, and the trunk carries on from the crown's base. The other
-   leaves have their own branches. Leaves are set in from the trunk by
-   different amounts, as in Nick's comp, closest at the top. */
+   The crown and the rest of the trunk are the grid's own ::before and
+   ::after, so they line up with the rows: the first pair of leaves sits on
+   the bottom of row 1, where the crown's two limbs reach them, and the trunk
+   carries on from the crown's base. The other leaves have their own
+   branches. Leaves are set in from the trunk by different amounts, as in
+   Nick's comp, closest at the top.
+
+   The drawing is shown at --tree-scale of the size of Nick's comp (REDAA
+   asked for a smaller tree, December 2026). Every measurement of the drawing
+   – trunk, crown, roots, branches, small leaves, leaf corners and the gaps
+   between them – is the comp's measurement times --tree-scale, so the
+   pieces still meet. At full size the trunk column is 264px wide.
+
+   The text stays the same size, so it stays legible, and it's the text that
+   sets the height. So the leaves fill their column, less the set-in, to
+   keep them to as few lines as possible, and the figures have less padding
+   on the narrower trunk. */
 
 @media (min-width: 62.5rem) {
   .impact-tree {
-    width: min(70rem, calc(100vw - 6rem));
-    margin-left: calc(50% - min(35rem, 50vw - 3rem));
-    padding: 0 0 3rem;
+    --tree-scale: 0.85;
+
+    width: min(65rem, calc(100vw - 6rem));
+    margin-left: calc(50% - min(32.5rem, 50vw - 3rem));
+    padding: 0 0 calc(3rem*var(--tree-scale));
   }
 
   .impact-tree::before, .impact-tree::after {
@@ -479,9 +495,9 @@ ul.impact-tree__tiers {
   ul.impact-tree__tiers {
     -ms-grid-rows: (auto)[4];
     grid-template-rows: repeat(4, auto);
-    -ms-grid-columns: minmax(0, 1fr) 16.5rem minmax(0, 1fr);
-    grid-template-columns: minmax(0, 1fr) 16.5rem minmax(0, 1fr);
-    grid-gap: 4.75rem 0;
+    -ms-grid-columns: minmax(0, 1fr) calc(16.5rem*var(--tree-scale)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) calc(16.5rem*var(--tree-scale)) minmax(0, 1fr);
+    grid-gap: calc(4.75rem*var(--tree-scale)) 0;
   }
 
   /* Crown: 330px tall, its base 127px below row 1. The slices overlap by
@@ -491,7 +507,7 @@ ul.impact-tree__tiers {
     grid-column: 2;
     -ms-grid-column-align: start;
     justify-self: start;
-    width: 31.25rem;
+    width: calc(31.25rem*var(--tree-scale));
     content: "";
   }
 
@@ -500,18 +516,18 @@ ul.impact-tree__tiers {
     grid-row: 1;
     -ms-grid-row-align: end;
     align-self: end;
-    height: 20.625rem;
-    margin: 0 0 -7.9375rem -7.375rem;
+    height: calc(20.625rem*var(--tree-scale));
+    margin: 0 0 calc(-7.9375rem*var(--tree-scale)) calc(-7.375rem*var(--tree-scale));
     background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='326 270 500 330'%3e%3cpath fill='%23f0e1db' d='M821.75,1464.17l-.02-.05c-1.28-3.17-5.74-7.64-12.09-13.77-11.52-11.05-24.45-23.85-33.83-37.6-42.67-60.56-44.38-52.55-44.38-125.28,0-41.2-28.12-473.58-29.46-489.26-4.49-52.59-15.95-194.82-15.95-194.82.97-80.11,4.13-149.67,36.15-171.68,5.07-3.48,25.61-13.93,5.65-25.34-19.66-11.23-34.67,14.4-54.17,28.51-7.17,5.18-15.77,5.19-23.1,2.2-4.86-2.42-12.52-4.86-14.16-19.86-.51-4.62.06-9.29,1.39-13.75,9.63-32.14-14.4-34.1-27.11-14.69-8.53,13.02-19.73,35.06-34.83,39.93-4.93,1.59-10.35.12-14.05-3.51-2.52-2.47-5.29-5.41-8.34-8.85-10.47-11.83-48.47-73.43-69.14-71.29-.83.09-1.61.22-2.35.4-1.52-.39-2.98-.54-4.35-.4-13.08,1.35-15.65,14.69-11.41,23.52,17.82,37.07,22.14,78.83,22.1,107.17-.01,7.32-8.79,11.09-14.09,6.03-15.28-14.56-42.81-36.7-76.68-36.21-17.57.26-19.76,21.95-1.9,32.8,2.58,1.57,74.61,44.91,74.61,131.88,0,0-25.48,239.52-27.7,273.5-3.12,47.72-21.78,268.82-19,311.57,0,72.72-.94,156.87-43.61,217.43-9.38,13.75-22.32,26.55-33.84,37.6-6.34,6.13-10.8,10.6-12.08,13.77l-.02.05h30.33c27.97-13.96,47.03-32.5,62.72-47.43-6.64,18.67-13.27,32.29-10.43,47.43h226.69c.91-4.58,2.29-10.55,5.5-21.29,12.07,7.07,24.03,14.49,36.21,21.29h51.81c-1.37-23.84-9.71-42.77-16.55-67.39,18.19,25.23,27.05,45.87,46.64,67.39H821.75Z'/%3e%3cpath fill='%23a0c03b' d='M493.71,377.51c-11.76-39.21-45.37-61.61-84.58-56.01C409.69,360.71,443.3,383.11,493.71,377.51Z'/%3e%3cpath fill='%23a0c03b' d='M484.05,278.02c24.9,19.81,31.35,50.54,15.98,77.21C471.9,343.5,465.45,312.77,484.05,278.02Z'/%3e%3cpath fill='%23a0c03b' d='M680.82,372.35c-6.04,20.13-23.3,31.64-43.43,28.76C637.68,380.98,654.93,369.47,680.82,372.35Z'/%3e%3cpath fill='%23a0c03b' d='M636.29,333.15c12.7,16.75,11.82,37.47-2.37,52.04C617.82,373.08,618.71,352.36,636.29,333.15Z'/%3e%3cpath fill='%23a0c03b' d='M520.32,392.55c11.2-44.81,50.41-72.82,95.22-67.22-16.24,27.45-24.09,56.01-47.05,65.54C555.05,396.47,538.24,394.23,520.32,392.55Z'/%3e%3c/svg%3e") 0 0 / 100% 100% no-repeat;
   }
 
   /* Trunk and roots, from the crown's base to the foot of the tree. */
   ul.impact-tree__tiers::after {
     grid-row: 2 / -1;
-    margin: 2.9375rem 0 -3rem -7.375rem;
+    margin: calc(2.9375rem*var(--tree-scale)) 0 calc(-3rem*var(--tree-scale)) calc(-7.375rem*var(--tree-scale));
     background:
-      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='326 1276 500 189.2'%3e%3cpath fill='%23f0e1db' d='M821.75,1464.17l-.02-.05c-1.28-3.17-5.74-7.64-12.09-13.77-11.52-11.05-24.45-23.85-33.83-37.6-42.67-60.56-44.38-52.55-44.38-125.28,0-41.2-28.12-473.58-29.46-489.26-4.49-52.59-15.95-194.82-15.95-194.82.97-80.11,4.13-149.67,36.15-171.68,5.07-3.48,25.61-13.93,5.65-25.34-19.66-11.23-34.67,14.4-54.17,28.51-7.17,5.18-15.77,5.19-23.1,2.2-4.86-2.42-12.52-4.86-14.16-19.86-.51-4.62.06-9.29,1.39-13.75,9.63-32.14-14.4-34.1-27.11-14.69-8.53,13.02-19.73,35.06-34.83,39.93-4.93,1.59-10.35.12-14.05-3.51-2.52-2.47-5.29-5.41-8.34-8.85-10.47-11.83-48.47-73.43-69.14-71.29-.83.09-1.61.22-2.35.4-1.52-.39-2.98-.54-4.35-.4-13.08,1.35-15.65,14.69-11.41,23.52,17.82,37.07,22.14,78.83,22.1,107.17-.01,7.32-8.79,11.09-14.09,6.03-15.28-14.56-42.81-36.7-76.68-36.21-17.57.26-19.76,21.95-1.9,32.8,2.58,1.57,74.61,44.91,74.61,131.88,0,0-25.48,239.52-27.7,273.5-3.12,47.72-21.78,268.82-19,311.57,0,72.72-.94,156.87-43.61,217.43-9.38,13.75-22.32,26.55-33.84,37.6-6.34,6.13-10.8,10.6-12.08,13.77l-.02.05h30.33c27.97-13.96,47.03-32.5,62.72-47.43-6.64,18.67-13.27,32.29-10.43,47.43h226.69c.91-4.58,2.29-10.55,5.5-21.29,12.07,7.07,24.03,14.49,36.21,21.29h51.81c-1.37-23.84-9.71-42.77-16.55-67.39,18.19,25.23,27.05,45.87,46.64,67.39H821.75Z'/%3e%3c/svg%3e") 0 100% / 31.25rem 11.825rem no-repeat,
-      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='326 596 500 684' preserveAspectRatio='none'%3e%3cpath fill='%23f0e1db' d='M821.75,1464.17l-.02-.05c-1.28-3.17-5.74-7.64-12.09-13.77-11.52-11.05-24.45-23.85-33.83-37.6-42.67-60.56-44.38-52.55-44.38-125.28,0-41.2-28.12-473.58-29.46-489.26-4.49-52.59-15.95-194.82-15.95-194.82.97-80.11,4.13-149.67,36.15-171.68,5.07-3.48,25.61-13.93,5.65-25.34-19.66-11.23-34.67,14.4-54.17,28.51-7.17,5.18-15.77,5.19-23.1,2.2-4.86-2.42-12.52-4.86-14.16-19.86-.51-4.62.06-9.29,1.39-13.75,9.63-32.14-14.4-34.1-27.11-14.69-8.53,13.02-19.73,35.06-34.83,39.93-4.93,1.59-10.35.12-14.05-3.51-2.52-2.47-5.29-5.41-8.34-8.85-10.47-11.83-48.47-73.43-69.14-71.29-.83.09-1.61.22-2.35.4-1.52-.39-2.98-.54-4.35-.4-13.08,1.35-15.65,14.69-11.41,23.52,17.82,37.07,22.14,78.83,22.1,107.17-.01,7.32-8.79,11.09-14.09,6.03-15.28-14.56-42.81-36.7-76.68-36.21-17.57.26-19.76,21.95-1.9,32.8,2.58,1.57,74.61,44.91,74.61,131.88,0,0-25.48,239.52-27.7,273.5-3.12,47.72-21.78,268.82-19,311.57,0,72.72-.94,156.87-43.61,217.43-9.38,13.75-22.32,26.55-33.84,37.6-6.34,6.13-10.8,10.6-12.08,13.77l-.02.05h30.33c27.97-13.96,47.03-32.5,62.72-47.43-6.64,18.67-13.27,32.29-10.43,47.43h226.69c.91-4.58,2.29-10.55,5.5-21.29,12.07,7.07,24.03,14.49,36.21,21.29h51.81c-1.37-23.84-9.71-42.77-16.55-67.39,18.19,25.23,27.05,45.87,46.64,67.39H821.75Z'/%3e%3c/svg%3e") 0 0 / 31.25rem calc(100% - 11.575rem) no-repeat;
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='326 1276 500 189.2'%3e%3cpath fill='%23f0e1db' d='M821.75,1464.17l-.02-.05c-1.28-3.17-5.74-7.64-12.09-13.77-11.52-11.05-24.45-23.85-33.83-37.6-42.67-60.56-44.38-52.55-44.38-125.28,0-41.2-28.12-473.58-29.46-489.26-4.49-52.59-15.95-194.82-15.95-194.82.97-80.11,4.13-149.67,36.15-171.68,5.07-3.48,25.61-13.93,5.65-25.34-19.66-11.23-34.67,14.4-54.17,28.51-7.17,5.18-15.77,5.19-23.1,2.2-4.86-2.42-12.52-4.86-14.16-19.86-.51-4.62.06-9.29,1.39-13.75,9.63-32.14-14.4-34.1-27.11-14.69-8.53,13.02-19.73,35.06-34.83,39.93-4.93,1.59-10.35.12-14.05-3.51-2.52-2.47-5.29-5.41-8.34-8.85-10.47-11.83-48.47-73.43-69.14-71.29-.83.09-1.61.22-2.35.4-1.52-.39-2.98-.54-4.35-.4-13.08,1.35-15.65,14.69-11.41,23.52,17.82,37.07,22.14,78.83,22.1,107.17-.01,7.32-8.79,11.09-14.09,6.03-15.28-14.56-42.81-36.7-76.68-36.21-17.57.26-19.76,21.95-1.9,32.8,2.58,1.57,74.61,44.91,74.61,131.88,0,0-25.48,239.52-27.7,273.5-3.12,47.72-21.78,268.82-19,311.57,0,72.72-.94,156.87-43.61,217.43-9.38,13.75-22.32,26.55-33.84,37.6-6.34,6.13-10.8,10.6-12.08,13.77l-.02.05h30.33c27.97-13.96,47.03-32.5,62.72-47.43-6.64,18.67-13.27,32.29-10.43,47.43h226.69c.91-4.58,2.29-10.55,5.5-21.29,12.07,7.07,24.03,14.49,36.21,21.29h51.81c-1.37-23.84-9.71-42.77-16.55-67.39,18.19,25.23,27.05,45.87,46.64,67.39H821.75Z'/%3e%3c/svg%3e") 0 100% / 100% calc(11.825rem*var(--tree-scale)) no-repeat,
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='326 596 500 684' preserveAspectRatio='none'%3e%3cpath fill='%23f0e1db' d='M821.75,1464.17l-.02-.05c-1.28-3.17-5.74-7.64-12.09-13.77-11.52-11.05-24.45-23.85-33.83-37.6-42.67-60.56-44.38-52.55-44.38-125.28,0-41.2-28.12-473.58-29.46-489.26-4.49-52.59-15.95-194.82-15.95-194.82.97-80.11,4.13-149.67,36.15-171.68,5.07-3.48,25.61-13.93,5.65-25.34-19.66-11.23-34.67,14.4-54.17,28.51-7.17,5.18-15.77,5.19-23.1,2.2-4.86-2.42-12.52-4.86-14.16-19.86-.51-4.62.06-9.29,1.39-13.75,9.63-32.14-14.4-34.1-27.11-14.69-8.53,13.02-19.73,35.06-34.83,39.93-4.93,1.59-10.35.12-14.05-3.51-2.52-2.47-5.29-5.41-8.34-8.85-10.47-11.83-48.47-73.43-69.14-71.29-.83.09-1.61.22-2.35.4-1.52-.39-2.98-.54-4.35-.4-13.08,1.35-15.65,14.69-11.41,23.52,17.82,37.07,22.14,78.83,22.1,107.17-.01,7.32-8.79,11.09-14.09,6.03-15.28-14.56-42.81-36.7-76.68-36.21-17.57.26-19.76,21.95-1.9,32.8,2.58,1.57,74.61,44.91,74.61,131.88,0,0-25.48,239.52-27.7,273.5-3.12,47.72-21.78,268.82-19,311.57,0,72.72-.94,156.87-43.61,217.43-9.38,13.75-22.32,26.55-33.84,37.6-6.34,6.13-10.8,10.6-12.08,13.77l-.02.05h30.33c27.97-13.96,47.03-32.5,62.72-47.43-6.64,18.67-13.27,32.29-10.43,47.43h226.69c.91-4.58,2.29-10.55,5.5-21.29,12.07,7.07,24.03,14.49,36.21,21.29h51.81c-1.37-23.84-9.71-42.77-16.55-67.39,18.19,25.23,27.05,45.87,46.64,67.39H821.75Z'/%3e%3c/svg%3e") 0 0 / 100% calc(100% - 11.575rem*var(--tree-scale)) no-repeat;
   }
 
   .impact-tree__tier {
@@ -551,21 +567,26 @@ ul.impact-tree__tiers {
     -ms-grid-row-align: start;
     align-self: start;
     max-width: none;
-    margin: -3.5rem 0 0;
-    padding: 0 1.75rem;
+    margin: calc(-3.5rem*var(--tree-scale)) 0 0;
+    padding: 0 0.75rem;
+  }
+
+  /* The trunk is narrowest at the first figure, just below the crown. */
+  .impact-stem .impact-tree__tier:nth-child(1) .impact-tree__figure {
+    padding: 0 1.5rem;
   }
 
   .impact-stem .impact-icon {
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 3rem;
+    height: 3rem;
   }
 
   .impact-stem .impact-figure__number {
-    font-size: 3.25rem;
+    font-size: 2.75rem;
   }
 
   .impact-stem .impact-figure__unit {
-    font-size: 1.375rem;
+    font-size: 1.25rem;
   }
 
   .impact-stem .impact-figure__text {
@@ -581,10 +602,10 @@ ul.impact-tree__tiers {
     grid-row: 1;
     -ms-grid-row-align: start;
     align-self: start;
-    width: min(22.875rem, 100% - 3.875rem);
+    width: calc(100% - 3.875rem*var(--tree-scale));
     max-width: none;
     margin: 0;
-    padding: 2.25rem 2.5rem 2.5rem;
+    padding: 1.5rem 1.75rem 1.75rem;
   }
 
   .impact-leaf--left {
@@ -592,7 +613,9 @@ ul.impact-tree__tiers {
     grid-column: 1;
     -ms-grid-column-align: end;
     justify-self: end;
-    border-radius: 0.75rem 6.25rem 0.75rem 4.6875rem;
+    border-radius:
+      calc(0.75rem*var(--tree-scale)) calc(6.25rem*var(--tree-scale))
+      calc(0.75rem*var(--tree-scale)) calc(4.6875rem*var(--tree-scale));
     transform-origin: right bottom;
   }
 
@@ -601,7 +624,9 @@ ul.impact-tree__tiers {
     grid-column: 3;
     -ms-grid-column-align: start;
     justify-self: start;
-    border-radius: 4.6875rem 0.75rem 6.25rem 0.75rem;
+    border-radius:
+      calc(4.6875rem*var(--tree-scale)) calc(0.75rem*var(--tree-scale))
+      calc(6.25rem*var(--tree-scale)) calc(0.75rem*var(--tree-scale));
   }
 
   /* Distances from the trunk column, and the step between each pair. */
@@ -611,27 +636,27 @@ ul.impact-tree__tiers {
   }
 
   .impact-tree__tier:nth-child(1) .impact-leaf--left {
-    margin-right: 1.5rem;
+    margin-right: calc(1.5rem*var(--tree-scale));
   }
 
   .impact-tree__tier:nth-child(1) .impact-leaf--right {
-    margin: 0 0 3rem 0.875rem;
+    margin: 0 0 calc(3rem*var(--tree-scale)) calc(0.875rem*var(--tree-scale));
   }
 
   .impact-tree__tier:nth-child(2) .impact-leaf--left {
-    margin-right: 3rem;
+    margin-right: calc(3rem*var(--tree-scale));
   }
 
   .impact-tree__tier:nth-child(2) .impact-leaf--right {
-    margin: 1.375rem 0 0 2.75rem;
+    margin: calc(1.375rem*var(--tree-scale)) 0 0 calc(2.75rem*var(--tree-scale));
   }
 
   .impact-tree__tier:nth-child(3) .impact-leaf--left {
-    margin-right: 3.875rem;
+    margin-right: calc(3.875rem*var(--tree-scale));
   }
 
   .impact-tree__tier:nth-child(3) .impact-leaf--right {
-    margin: 2.1875rem 0 0 3.875rem;
+    margin: calc(2.1875rem*var(--tree-scale)) 0 0 calc(3.875rem*var(--tree-scale));
   }
 
   /* Branches: the crown reaches the first pair, so they have none. The rest
@@ -642,37 +667,45 @@ ul.impact-tree__tiers {
   }
 
   .impact-leaf::after {
-    top: calc(100% - 2.375rem);
-    width: 9.5rem;
-    height: 11.875rem;
+    top: calc(100% - 2.375rem*var(--tree-scale));
+    width: calc(9.5rem*var(--tree-scale));
+    height: calc(11.875rem*var(--tree-scale));
   }
 
   .impact-leaf--right::after {
-    left: -6.625rem;
+    left: calc(-6.625rem*var(--tree-scale));
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 0 152 190'%3e%3cpath fill='%23f0e1db' d='M114.77,43.49c-62.02,42.05-68,99-79.45,139H5.32L-17.05,65.7H12.95C27.81,52.71,75.05,12.4,110.49,7.13,129.14,4.39,130.54,32.79,114.77,43.49Z'/%3e%3c/svg%3e");
   }
   
   .impact-leaf--left::after {
-    left: calc(100% - 2.875rem);
+    left: calc(100% - 2.875rem*var(--tree-scale));
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 152 190'%3e%3cg transform='matrix(-1 0 0 1 132 0)'%3e%3cpath fill='%23f0e1db' d='M114.77,43.49c-62.02,42.05-68,99-79.45,139H5.32L-17.05,65.7H12.95C27.81,52.71,75.05,12.4,110.49,7.13,129.14,4.39,130.54,32.79,114.77,43.49Z'/%3e%3c/g%3e%3c/svg%3e");
   }
 
   /* Small leaves: one above the last right-hand leaf, one below the last
-     left-hand leaf. */
+     left-hand leaf. The right-hand one sits 14px further in and 5px lower
+     than in the comp, so its stalk meets the trunk. */
   .impact-tree__tier:nth-child(3) .impact-leaf--right::after {
-    top: -3.75rem;
-    height: calc(100% + 13.25rem);
+    top: calc(-3.75rem*var(--tree-scale));
+    height: calc(100% + 13.25rem*var(--tree-scale));
     background:
-      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='708 860 100 70'%3e%3cpath fill='%23a0c03b' d='M802.4,865.63c-40.19-7.8-75.64,11.56-88.89,48.88C748.49,932.22,783.94,912.87,802.4,865.63Z'/%3e%3c/svg%3e") 2.75rem 0.1875rem / 6.25rem 4.375rem no-repeat,
-      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 0 152 190'%3e%3cpath fill='%23f0e1db' d='M114.77,43.49c-62.02,42.05-68,99-79.45,139H5.32L-17.05,65.7H12.95C27.81,52.71,75.05,12.4,110.49,7.13,129.14,4.39,130.54,32.79,114.77,43.49Z'/%3e%3c/svg%3e") 0 100% / 9.5rem 11.875rem no-repeat;
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='708 860 100 70'%3e%3cpath fill='%23a0c03b' d='M802.4,865.63c-40.19-7.8-75.64,11.56-88.89,48.88C748.49,932.22,783.94,912.87,802.4,865.63Z'/%3e%3c/svg%3e")
+        calc(1.875rem*var(--tree-scale)) calc(0.5rem*var(--tree-scale)) /
+        calc(6.25rem*var(--tree-scale)) calc(4.375rem*var(--tree-scale)) no-repeat,
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 0 152 190'%3e%3cpath fill='%23f0e1db' d='M114.77,43.49c-62.02,42.05-68,99-79.45,139H5.32L-17.05,65.7H12.95C27.81,52.71,75.05,12.4,110.49,7.13,129.14,4.39,130.54,32.79,114.77,43.49Z'/%3e%3c/svg%3e")
+        0 100% / calc(9.5rem*var(--tree-scale)) calc(11.875rem*var(--tree-scale)) no-repeat;
   }
 
   .impact-tree__tier:nth-child(3) .impact-leaf--left::after {
-    left: calc(100% - 3.5rem);
-    width: 10.125rem;
+    left: calc(100% - 3.5rem*var(--tree-scale));
+    width: calc(10.125rem*var(--tree-scale));
     background:
-      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='328 1145 104 80'%3e%3cpath fill='%23a0c03b' d='M427.82,1217.1c-11.21-44.81-50.41-72.81-95.22-67.21,16.24,27.44,24.08,56.01,47.05,65.53C393.09,1221.02,409.89,1218.78,427.82,1217.1Z'/%3e%3c/svg%3e") 2px 6.0625rem / 6.5rem 5rem no-repeat,
-      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 152 190'%3e%3cg transform='matrix(-1 0 0 1 132 0)'%3e%3cpath fill='%23f0e1db' d='M114.77,43.49c-62.02,42.05-68,99-79.45,139H5.32L-17.05,65.7H12.95C27.81,52.71,75.05,12.4,110.49,7.13,129.14,4.39,130.54,32.79,114.77,43.49Z'/%3e%3c/g%3e%3c/svg%3e") 0.625rem 0 / 9.5rem 11.875rem no-repeat;
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='328 1145 104 80'%3e%3cpath fill='%23a0c03b' d='M427.82,1217.1c-11.21-44.81-50.41-72.81-95.22-67.21,16.24,27.44,24.08,56.01,47.05,65.53C393.09,1221.02,409.89,1218.78,427.82,1217.1Z'/%3e%3c/svg%3e")
+        calc(2px*var(--tree-scale)) calc(6.0625rem*var(--tree-scale)) /
+        calc(6.5rem*var(--tree-scale)) calc(5rem*var(--tree-scale)) no-repeat,
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 152 190'%3e%3cg transform='matrix(-1 0 0 1 132 0)'%3e%3cpath fill='%23f0e1db' d='M114.77,43.49c-62.02,42.05-68,99-79.45,139H5.32L-17.05,65.7H12.95C27.81,52.71,75.05,12.4,110.49,7.13,129.14,4.39,130.54,32.79,114.77,43.49Z'/%3e%3c/g%3e%3c/svg%3e")
+        calc(0.625rem*var(--tree-scale)) 0 /
+        calc(9.5rem*var(--tree-scale)) calc(11.875rem*var(--tree-scale)) no-repeat;
   }
 }
 
