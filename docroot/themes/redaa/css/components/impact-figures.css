@@ -105,6 +105,7 @@
    and this file loads later, so the panel lines up with the heading. */
 
 ul.impact-figures {
+  display: -ms-grid;
   display: grid;
   margin: 1.5rem 0 0;
   padding: 0;
@@ -116,6 +117,7 @@ ul.impact-figures {
 @media (min-width: 43.75rem) {
 
 ul.impact-figures {
+    -ms-grid-columns: (minmax(0, 1fr))[3];
     grid-template-columns: repeat(3, minmax(0, 1fr))
 }
   }
@@ -169,6 +171,7 @@ ul.impact-figures {
   }
 
 .impact-figures .impact-figure__body {
+  display: -ms-grid;
   display: grid;
   grid-gap: 0.25rem;
   margin: 0;
@@ -276,19 +279,20 @@ ul.impact-figures {
 .impact-tree::before {
   top: 2.9375rem;
   height: 8.125rem;
-  background: url(../../images/impact-tree/phone-crown.svg) 0 0 / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 170 138 130'%3e%3cpath fill='%23f0e1db' d='M84.27,2548.58c-9.13-7.23-16.16-14.23-24.64-22.7,3.18,8.27,6.97,15.53,10.61,22.7h-24.14c-5.67-2.29-11.25-7.79-16.87-10.16-1.5,3.6-2.14,8.62-2.57,10.16l-54.16.11V228.18c8.33-6.45,20.2-10.49,33.38-10.49,2.52,0,4.98.17,7.38.47,22.25,2.86,32.11,14.24,37.19,29.71l1.65,591.93s2.98,628.08.12,639.23c.2,72.33,4.07,239.81.77,250.99.95,268.9,2.19,470.98,3.78,484.42.63,5.27,9.93,249.14,9.93,262.97,0,24.42,1.83,33.57,21.72,53.9,4.37,4.62,20.79,16.19,21.38,17.25l.02.02H84.27Z'/%3e%3cpath fill='%23a0c03b' d='M6.14,184.9c19.01,5.7,29.87,21.99,27.15,41C14.29,225.63,3.43,209.34,6.14,184.9Z'/%3e%3cpath fill='%23a0c03b' d='M44.14,216.85c6.98-27.94,31.43-45.41,59.38-41.91-10.13,17.11-15.02,34.93-29.34,40.86C65.79,219.3,55.32,217.9,44.14,216.85Z'/%3e%3cpath fill='%23a0c03b' d='M79.59,240.37c-3.76,12.56-14.53,19.73-27.08,17.94C52.69,245.76,63.45,238.58,79.59,240.37Z'/%3e%3c/svg%3e") 0 0 / 100% 100% no-repeat;
 }
 
 .impact-tree::after {
   top: 10.8125rem;
   bottom: 0;
   background:
-    url(../../images/impact-tree/phone-roots.svg) 0 100% / 8.625rem 9.5625rem no-repeat,
-    url(../../images/impact-tree/phone-trunk.svg) 0 0 / 8.625rem calc(100% - 9.3125rem) no-repeat;
+    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 2396 138 153'%3e%3cpath fill='%23f0e1db' d='M84.27,2548.58c-9.13-7.23-16.16-14.23-24.64-22.7,3.18,8.27,6.97,15.53,10.61,22.7h-24.14c-5.67-2.29-11.25-7.79-16.87-10.16-1.5,3.6-2.14,8.62-2.57,10.16l-54.16.11V228.18c8.33-6.45,20.2-10.49,33.38-10.49,2.52,0,4.98.17,7.38.47,22.25,2.86,32.11,14.24,37.19,29.71l1.65,591.93s2.98,628.08.12,639.23c.2,72.33,4.07,239.81.77,250.99.95,268.9,2.19,470.98,3.78,484.42.63,5.27,9.93,249.14,9.93,262.97,0,24.42,1.83,33.57,21.72,53.9,4.37,4.62,20.79,16.19,21.38,17.25l.02.02H84.27Z'/%3e%3c/svg%3e") 0 100% / 8.625rem 9.5625rem no-repeat,
+    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 296 138 2104' preserveAspectRatio='none'%3e%3cpath fill='%23f0e1db' d='M84.27,2548.58c-9.13-7.23-16.16-14.23-24.64-22.7,3.18,8.27,6.97,15.53,10.61,22.7h-24.14c-5.67-2.29-11.25-7.79-16.87-10.16-1.5,3.6-2.14,8.62-2.57,10.16l-54.16.11V228.18c8.33-6.45,20.2-10.49,33.38-10.49,2.52,0,4.98.17,7.38.47,22.25,2.86,32.11,14.24,37.19,29.71l1.65,591.93s2.98,628.08.12,639.23c.2,72.33,4.07,239.81.77,250.99.95,268.9,2.19,470.98,3.78,484.42.63,5.27,9.93,249.14,9.93,262.97,0,24.42,1.83,33.57,21.72,53.9,4.37,4.62,20.79,16.19,21.38,17.25l.02.02H84.27Z'/%3e%3c/svg%3e") 0 0 / 8.625rem calc(100% - 9.3125rem) no-repeat;
 }
 
 ul.impact-tree__tiers {
   position: relative;
+  display: -ms-grid;
   display: grid;
   grid-gap: 4rem;
   margin: 0;
@@ -297,6 +301,7 @@ ul.impact-tree__tiers {
 }
 
 .impact-tree__tier {
+  display: -ms-grid;
   display: grid;
   grid-gap: 1rem;
   margin: 0;
@@ -307,6 +312,7 @@ ul.impact-tree__tiers {
 .impact-stem .impact-tree__figure {
   position: relative;
   z-index: 3;
+  display: -ms-grid;
   display: grid;
   justify-items: center;
   align-content: start;
@@ -350,7 +356,7 @@ ul.impact-tree__tiers {
   left: -2.375rem;
   width: 4.5rem;
   height: 3.25rem;
-  background-image: url(../../images/impact-tree/phone-leaf-a.svg);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='48 850 72 52'%3e%3cpath fill='%23a0c03b' d='M51.23,898.57c9.11-30.37,35.14-47.72,65.51-43.39C116.31,885.55,90.28,902.91,51.23,898.57Z'/%3e%3c/svg%3e");
 }
 
 .impact-tree__tier:nth-child(3) .impact-tree__figure::before {
@@ -362,7 +368,7 @@ ul.impact-tree__tiers {
   left: -2.125rem;
   width: 2.875rem;
   height: 2.625rem;
-  background-image: url(../../images/impact-tree/phone-leaf-b.svg);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='52 914 46 42'%3e%3cpath fill='%23a0c03b' d='M95.5,953.13c-21.13-.47-36.89-14.13-39.49-34.41C75.61,913.61,91.37,927.27,95.5,953.13Z'/%3e%3c/svg%3e");
 }
 
 /* Leaves: the colour is drawn by ::before and the branch by ::after, behind
@@ -371,6 +377,7 @@ ul.impact-tree__tiers {
 .impact-leaf {
   position: relative;
   z-index: 2;
+  display: -ms-grid;
   display: grid;
   align-content: start;
   grid-gap: 0.5rem;
@@ -439,7 +446,7 @@ ul.impact-tree__tiers {
   width: 5rem;
   height: 6.5rem;
   content: "";
-  background: url(../../images/impact-tree/phone-branch.svg) 0 0 / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='30 760 80 104'%3e%3cpath fill='%23f0e1db' d='M100.19,783.08c-28.26,16.59-43.31,53.76-50.17,77.74h-20v-76.57h20c8.9-7.79,25.73-17.21,46.98-20.37C108.17,762.23,110.04,777.3,100.19,783.08Z'/%3e%3c/svg%3e") 0 0 / 100% 100% no-repeat;
 }
 
 .impact-stem .impact-stem__source {
@@ -486,7 +493,9 @@ ul.impact-tree__tiers {
   }
 
   ul.impact-tree__tiers {
+    -ms-grid-rows: (auto)[4];
     grid-template-rows: repeat(4, auto);
+    -ms-grid-columns: minmax(0, 1fr) calc(16.5rem*var(--tree-scale)) minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr) calc(16.5rem*var(--tree-scale)) minmax(0, 1fr);
     grid-gap: calc(4.75rem*var(--tree-scale)) 0;
   }
@@ -494,18 +503,22 @@ ul.impact-tree__tiers {
   /* Crown: 330px tall, its base 127px below row 1. The slices overlap by
      4px so no hairline shows between them. */
   ul.impact-tree__tiers::before, ul.impact-tree__tiers::after {
+    -ms-grid-column: 2;
     grid-column: 2;
+    -ms-grid-column-align: start;
     justify-self: start;
     width: calc(31.25rem*var(--tree-scale));
     content: "";
   }
 
   ul.impact-tree__tiers::before {
+    -ms-grid-row: 1;
     grid-row: 1;
+    -ms-grid-row-align: end;
     align-self: end;
     height: calc(20.625rem*var(--tree-scale));
     margin: 0 0 calc(-7.9375rem*var(--tree-scale)) calc(-7.375rem*var(--tree-scale));
-    background: url(../../images/impact-tree/crown.svg) 0 0 / 100% 100% no-repeat;
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='326 270 500 330'%3e%3cpath fill='%23f0e1db' d='M821.75,1464.17l-.02-.05c-1.28-3.17-5.74-7.64-12.09-13.77-11.52-11.05-24.45-23.85-33.83-37.6-42.67-60.56-44.38-52.55-44.38-125.28,0-41.2-28.12-473.58-29.46-489.26-4.49-52.59-15.95-194.82-15.95-194.82.97-80.11,4.13-149.67,36.15-171.68,5.07-3.48,25.61-13.93,5.65-25.34-19.66-11.23-34.67,14.4-54.17,28.51-7.17,5.18-15.77,5.19-23.1,2.2-4.86-2.42-12.52-4.86-14.16-19.86-.51-4.62.06-9.29,1.39-13.75,9.63-32.14-14.4-34.1-27.11-14.69-8.53,13.02-19.73,35.06-34.83,39.93-4.93,1.59-10.35.12-14.05-3.51-2.52-2.47-5.29-5.41-8.34-8.85-10.47-11.83-48.47-73.43-69.14-71.29-.83.09-1.61.22-2.35.4-1.52-.39-2.98-.54-4.35-.4-13.08,1.35-15.65,14.69-11.41,23.52,17.82,37.07,22.14,78.83,22.1,107.17-.01,7.32-8.79,11.09-14.09,6.03-15.28-14.56-42.81-36.7-76.68-36.21-17.57.26-19.76,21.95-1.9,32.8,2.58,1.57,74.61,44.91,74.61,131.88,0,0-25.48,239.52-27.7,273.5-3.12,47.72-21.78,268.82-19,311.57,0,72.72-.94,156.87-43.61,217.43-9.38,13.75-22.32,26.55-33.84,37.6-6.34,6.13-10.8,10.6-12.08,13.77l-.02.05h30.33c27.97-13.96,47.03-32.5,62.72-47.43-6.64,18.67-13.27,32.29-10.43,47.43h226.69c.91-4.58,2.29-10.55,5.5-21.29,12.07,7.07,24.03,14.49,36.21,21.29h51.81c-1.37-23.84-9.71-42.77-16.55-67.39,18.19,25.23,27.05,45.87,46.64,67.39H821.75Z'/%3e%3cpath fill='%23a0c03b' d='M493.71,377.51c-11.76-39.21-45.37-61.61-84.58-56.01C409.69,360.71,443.3,383.11,493.71,377.51Z'/%3e%3cpath fill='%23a0c03b' d='M484.05,278.02c24.9,19.81,31.35,50.54,15.98,77.21C471.9,343.5,465.45,312.77,484.05,278.02Z'/%3e%3cpath fill='%23a0c03b' d='M680.82,372.35c-6.04,20.13-23.3,31.64-43.43,28.76C637.68,380.98,654.93,369.47,680.82,372.35Z'/%3e%3cpath fill='%23a0c03b' d='M636.29,333.15c12.7,16.75,11.82,37.47-2.37,52.04C617.82,373.08,618.71,352.36,636.29,333.15Z'/%3e%3cpath fill='%23a0c03b' d='M520.32,392.55c11.2-44.81,50.41-72.82,95.22-67.22-16.24,27.45-24.09,56.01-47.05,65.54C555.05,396.47,538.24,394.23,520.32,392.55Z'/%3e%3c/svg%3e") 0 0 / 100% 100% no-repeat;
   }
 
   /* Trunk and roots, from the crown's base to the foot of the tree. */
@@ -513,33 +526,45 @@ ul.impact-tree__tiers {
     grid-row: 2 / -1;
     margin: calc(2.9375rem*var(--tree-scale)) 0 calc(-3rem*var(--tree-scale)) calc(-7.375rem*var(--tree-scale));
     background:
-      url(../../images/impact-tree/roots.svg) 0 100% / 100% calc(11.825rem*var(--tree-scale)) no-repeat,
-      url(../../images/impact-tree/trunk.svg) 0 0 / 100% calc(100% - 11.575rem*var(--tree-scale)) no-repeat;
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='326 1276 500 189.2'%3e%3cpath fill='%23f0e1db' d='M821.75,1464.17l-.02-.05c-1.28-3.17-5.74-7.64-12.09-13.77-11.52-11.05-24.45-23.85-33.83-37.6-42.67-60.56-44.38-52.55-44.38-125.28,0-41.2-28.12-473.58-29.46-489.26-4.49-52.59-15.95-194.82-15.95-194.82.97-80.11,4.13-149.67,36.15-171.68,5.07-3.48,25.61-13.93,5.65-25.34-19.66-11.23-34.67,14.4-54.17,28.51-7.17,5.18-15.77,5.19-23.1,2.2-4.86-2.42-12.52-4.86-14.16-19.86-.51-4.62.06-9.29,1.39-13.75,9.63-32.14-14.4-34.1-27.11-14.69-8.53,13.02-19.73,35.06-34.83,39.93-4.93,1.59-10.35.12-14.05-3.51-2.52-2.47-5.29-5.41-8.34-8.85-10.47-11.83-48.47-73.43-69.14-71.29-.83.09-1.61.22-2.35.4-1.52-.39-2.98-.54-4.35-.4-13.08,1.35-15.65,14.69-11.41,23.52,17.82,37.07,22.14,78.83,22.1,107.17-.01,7.32-8.79,11.09-14.09,6.03-15.28-14.56-42.81-36.7-76.68-36.21-17.57.26-19.76,21.95-1.9,32.8,2.58,1.57,74.61,44.91,74.61,131.88,0,0-25.48,239.52-27.7,273.5-3.12,47.72-21.78,268.82-19,311.57,0,72.72-.94,156.87-43.61,217.43-9.38,13.75-22.32,26.55-33.84,37.6-6.34,6.13-10.8,10.6-12.08,13.77l-.02.05h30.33c27.97-13.96,47.03-32.5,62.72-47.43-6.64,18.67-13.27,32.29-10.43,47.43h226.69c.91-4.58,2.29-10.55,5.5-21.29,12.07,7.07,24.03,14.49,36.21,21.29h51.81c-1.37-23.84-9.71-42.77-16.55-67.39,18.19,25.23,27.05,45.87,46.64,67.39H821.75Z'/%3e%3c/svg%3e") 0 100% / 100% calc(11.825rem*var(--tree-scale)) no-repeat,
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='326 596 500 684' preserveAspectRatio='none'%3e%3cpath fill='%23f0e1db' d='M821.75,1464.17l-.02-.05c-1.28-3.17-5.74-7.64-12.09-13.77-11.52-11.05-24.45-23.85-33.83-37.6-42.67-60.56-44.38-52.55-44.38-125.28,0-41.2-28.12-473.58-29.46-489.26-4.49-52.59-15.95-194.82-15.95-194.82.97-80.11,4.13-149.67,36.15-171.68,5.07-3.48,25.61-13.93,5.65-25.34-19.66-11.23-34.67,14.4-54.17,28.51-7.17,5.18-15.77,5.19-23.1,2.2-4.86-2.42-12.52-4.86-14.16-19.86-.51-4.62.06-9.29,1.39-13.75,9.63-32.14-14.4-34.1-27.11-14.69-8.53,13.02-19.73,35.06-34.83,39.93-4.93,1.59-10.35.12-14.05-3.51-2.52-2.47-5.29-5.41-8.34-8.85-10.47-11.83-48.47-73.43-69.14-71.29-.83.09-1.61.22-2.35.4-1.52-.39-2.98-.54-4.35-.4-13.08,1.35-15.65,14.69-11.41,23.52,17.82,37.07,22.14,78.83,22.1,107.17-.01,7.32-8.79,11.09-14.09,6.03-15.28-14.56-42.81-36.7-76.68-36.21-17.57.26-19.76,21.95-1.9,32.8,2.58,1.57,74.61,44.91,74.61,131.88,0,0-25.48,239.52-27.7,273.5-3.12,47.72-21.78,268.82-19,311.57,0,72.72-.94,156.87-43.61,217.43-9.38,13.75-22.32,26.55-33.84,37.6-6.34,6.13-10.8,10.6-12.08,13.77l-.02.05h30.33c27.97-13.96,47.03-32.5,62.72-47.43-6.64,18.67-13.27,32.29-10.43,47.43h226.69c.91-4.58,2.29-10.55,5.5-21.29,12.07,7.07,24.03,14.49,36.21,21.29h51.81c-1.37-23.84-9.71-42.77-16.55-67.39,18.19,25.23,27.05,45.87,46.64,67.39H821.75Z'/%3e%3c/svg%3e") 0 0 / 100% calc(100% - 11.575rem*var(--tree-scale)) no-repeat;
   }
 
   .impact-tree__tier {
+    display: -ms-grid;
     display: grid;
     grid-column: 1 / -1;
+    -ms-grid-rows: subgrid;
     grid-template-rows: subgrid;
+    -ms-grid-columns: subgrid;
     grid-template-columns: subgrid;
     grid-gap: normal;
   }
 
   .impact-tree__tier:nth-child(1) {
+    -ms-grid-row: 1;
+    -ms-grid-row-span: 2;
     grid-row: 1 / span 2;
   }
 
   .impact-tree__tier:nth-child(2) {
+    -ms-grid-row: 2;
+    -ms-grid-row-span: 2;
     grid-row: 2 / span 2;
   }
 
   .impact-tree__tier:nth-child(3) {
+    -ms-grid-row: 3;
+    -ms-grid-row-span: 2;
     grid-row: 3 / span 2;
   }
 
   .impact-stem .impact-tree__figure {
+    -ms-grid-row: 2;
     grid-row: 2;
+    -ms-grid-column: 2;
     grid-column: 2;
+    -ms-grid-row-align: start;
     align-self: start;
     max-width: none;
     margin: calc(-3.5rem*var(--tree-scale)) 0 0;
@@ -573,7 +598,9 @@ ul.impact-tree__tiers {
   }
 
   .impact-leaf {
+    -ms-grid-row: 1;
     grid-row: 1;
+    -ms-grid-row-align: start;
     align-self: start;
     width: calc(100% - 3.875rem*var(--tree-scale));
     max-width: none;
@@ -582,7 +609,9 @@ ul.impact-tree__tiers {
   }
 
   .impact-leaf--left {
+    -ms-grid-column: 1;
     grid-column: 1;
+    -ms-grid-column-align: end;
     justify-self: end;
     border-radius:
       calc(0.75rem*var(--tree-scale)) calc(6.25rem*var(--tree-scale))
@@ -591,7 +620,9 @@ ul.impact-tree__tiers {
   }
 
   .impact-leaf--right {
+    -ms-grid-column: 3;
     grid-column: 3;
+    -ms-grid-column-align: start;
     justify-self: start;
     border-radius:
       calc(4.6875rem*var(--tree-scale)) calc(0.75rem*var(--tree-scale))
@@ -600,6 +631,7 @@ ul.impact-tree__tiers {
 
   /* Distances from the trunk column, and the step between each pair. */
   .impact-tree__tier:nth-child(1) .impact-leaf {
+    -ms-grid-row-align: end;
     align-self: end;
   }
 
@@ -642,12 +674,12 @@ ul.impact-tree__tiers {
 
   .impact-leaf--right::after {
     left: calc(-6.625rem*var(--tree-scale));
-    background-image: url(../../images/impact-tree/branch-right.svg);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 0 152 190'%3e%3cpath fill='%23f0e1db' d='M114.77,43.49c-62.02,42.05-68,99-79.45,139H5.32L-17.05,65.7H12.95C27.81,52.71,75.05,12.4,110.49,7.13,129.14,4.39,130.54,32.79,114.77,43.49Z'/%3e%3c/svg%3e");
   }
-
+  
   .impact-leaf--left::after {
     left: calc(100% - 2.875rem*var(--tree-scale));
-    background-image: url(../../images/impact-tree/branch-left.svg);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 152 190'%3e%3cg transform='matrix(-1 0 0 1 132 0)'%3e%3cpath fill='%23f0e1db' d='M114.77,43.49c-62.02,42.05-68,99-79.45,139H5.32L-17.05,65.7H12.95C27.81,52.71,75.05,12.4,110.49,7.13,129.14,4.39,130.54,32.79,114.77,43.49Z'/%3e%3c/g%3e%3c/svg%3e");
   }
 
   /* Small leaves: one above the last right-hand leaf, one below the last
@@ -657,10 +689,10 @@ ul.impact-tree__tiers {
     top: calc(-3.75rem*var(--tree-scale));
     height: calc(100% + 13.25rem*var(--tree-scale));
     background:
-      url(../../images/impact-tree/leaf-r3.svg)
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='708 860 100 70'%3e%3cpath fill='%23a0c03b' d='M802.4,865.63c-40.19-7.8-75.64,11.56-88.89,48.88C748.49,932.22,783.94,912.87,802.4,865.63Z'/%3e%3c/svg%3e")
         calc(1.875rem*var(--tree-scale)) calc(0.5rem*var(--tree-scale)) /
         calc(6.25rem*var(--tree-scale)) calc(4.375rem*var(--tree-scale)) no-repeat,
-      url(../../images/impact-tree/branch-right.svg)
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 0 152 190'%3e%3cpath fill='%23f0e1db' d='M114.77,43.49c-62.02,42.05-68,99-79.45,139H5.32L-17.05,65.7H12.95C27.81,52.71,75.05,12.4,110.49,7.13,129.14,4.39,130.54,32.79,114.77,43.49Z'/%3e%3c/svg%3e")
         0 100% / calc(9.5rem*var(--tree-scale)) calc(11.875rem*var(--tree-scale)) no-repeat;
   }
 
@@ -668,10 +700,10 @@ ul.impact-tree__tiers {
     left: calc(100% - 3.5rem*var(--tree-scale));
     width: calc(10.125rem*var(--tree-scale));
     background:
-      url(../../images/impact-tree/leaf-l3.svg)
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='328 1145 104 80'%3e%3cpath fill='%23a0c03b' d='M427.82,1217.1c-11.21-44.81-50.41-72.81-95.22-67.21,16.24,27.44,24.08,56.01,47.05,65.53C393.09,1221.02,409.89,1218.78,427.82,1217.1Z'/%3e%3c/svg%3e")
         calc(2px*var(--tree-scale)) calc(6.0625rem*var(--tree-scale)) /
         calc(6.5rem*var(--tree-scale)) calc(5rem*var(--tree-scale)) no-repeat,
-      url(../../images/impact-tree/branch-left.svg)
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 152 190'%3e%3cg transform='matrix(-1 0 0 1 132 0)'%3e%3cpath fill='%23f0e1db' d='M114.77,43.49c-62.02,42.05-68,99-79.45,139H5.32L-17.05,65.7H12.95C27.81,52.71,75.05,12.4,110.49,7.13,129.14,4.39,130.54,32.79,114.77,43.49Z'/%3e%3c/g%3e%3c/svg%3e")
         calc(0.625rem*var(--tree-scale)) 0 /
         calc(9.5rem*var(--tree-scale)) calc(11.875rem*var(--tree-scale)) no-repeat;
   }
@@ -702,7 +734,7 @@ ul.impact-tree__tiers {
 
 @keyframes impact-leaf-unfurl {
   from {
-    transform: scale(0.85);
+    transform: scale(0.75);
   }
 
   to {

@@ -580,7 +580,7 @@ ul.impact-tree__tiers {
     left: calc(-106px * var(--tree-scale));
     background-image: url(../../images/impact-tree/branch-right.svg);
   }
-
+  
   .impact-leaf--left::after {
     left: calc(100% - 46px * var(--tree-scale));
     background-image: url(../../images/impact-tree/branch-left.svg);
@@ -637,7 +637,7 @@ ul.impact-tree__tiers {
 
 @keyframes impact-leaf-unfurl {
   from {
-    transform: scale(0.85);
+    transform: scale(0.75);
   }
 
   to {
