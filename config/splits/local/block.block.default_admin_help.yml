@@ -1,15 +1,15 @@
-uuid: 06564c93-3109-4288-9c70-cd0518b89dea
+uuid: 00f0cbb5-3dfc-405e-8898-0e1fdc28661a
 langcode: en
 status: true
 dependencies:
   module:
     - help
   theme:
-    - gin
+    - default_admin
 _core:
-  default_config_hash: 8nOAry2oKqJOr0zbrlJ3sZHDFJLIO6j-0vT0K_TYca4
-id: gin_help
-theme: gin
+  default_config_hash: WMumqujKj0N-VVFZK_ombqoMNCvTo1l0xzsbXBV6sjE
+id: default_admin_help
+theme: default_admin
 region: help
 weight: 0
 provider: null
