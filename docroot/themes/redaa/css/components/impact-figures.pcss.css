@@ -637,7 +637,7 @@ ul.impact-tree__tiers {
 
 @keyframes impact-leaf-unfurl {
   from {
-    transform: scale(0.85);
+    transform: scale(0.75);
   }
 
   to {
